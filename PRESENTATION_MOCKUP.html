@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Arranger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar h3 {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .folder-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+        
+        .folder-item:hover {
+            background: #f0f0f0;
+        }
+        
+        .folder-item.active {
+            background: #4CAF50;
+            color: white;
+            border-color: #45a049;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 8px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+        }
+        
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+        
+        .header {
+            background: #333;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 20px;
+        }
+        
+        .header-btn {
+            padding: 8px 16px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .header-btn:hover {
+            background: #e85a5f;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-header h2 {
+            font-size: 22px;
+            color: #333;
+        }
+        
+        .add-btn {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .add-btn:hover {
+            background: #45a049;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .product-price {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .product-details {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="sidebar">
+        <h3>Folders</h3>
+        <div class="folder-item active">📁 Hair Products</div>
+        <div class="folder-item">💅 Nail Products</div>
+        <div class="folder-item">🧴 Body Care</div>
+        <button class="btn">+ New Folder</button>
+    </div>
+    
+    <div class="main">
+        <div class="header">
+            <h1>Python Arranger</h1>
+            <button class="header-btn">Logout</button>
+        </div>
+        
+        <div class="content">
+            <div class="content-header">
+                <h2>Hair Products</h2>
+                <button class="add-btn">+ Add Product</button>
+            </div>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">💇</div>
+                    <div class="product-name">Edge Control Gel</div>
+                    <div class="product-price">£6.50</div>
+                    <div class="product-details">
+                        Size: 100 ml<br>
+                        Stock: 18<br>
+                        In Stock ✓
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">✨</div>
+                    <div class="product-name">Hair Serum</div>
+                    <div class="product-price">£9.99</div>
+                    <div class="product-details">
+                        Size: 50 ml<br>
+                        Stock: 12<br>
+                        In Stock ✓
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">🧴</div>
+                    <div class="product-name">Premium Shampoo</div>
+                    <div class="product-price">£12.99</div>
+                    <div class="product-details">
+                        Size: 500 ml<br>
+                        Stock: 25<br>
+                        In Stock ✓
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">🌊</div>
+                    <div class="product-name">Deep Conditioner</div>
+                    <div class="product-price">£8.50</div>
+                    <div class="product-details">
+                        Size: 250 ml<br>
+                        Stock: 8<br>
+                        Low Stock ⚠️
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">💆</div>
+                    <div class="product-name">Hair Mask</div>
+                    <div class="product-price">£11.99</div>
+                    <div class="product-details">
+                        Size: 200 ml<br>
+                        Stock: 15<br>
+                        In Stock ✓
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">🧼</div>
+                    <div class="product-name">Color Protector</div>
+                    <div class="product-price">£10.50</div>
+                    <div class="product-details">
+                        Size: 300 ml<br>
+                        Stock: 20<br>
+                        In Stock ✓
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
