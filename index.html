@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Arranger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Product folders">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">PA</div>
+        <div>
+          <h1>Product Arranger</h1>
+          <p>Folders for every product type.</p>
+        </div>
+      </div>
+
+      <form id="folder-form" class="inline-form">
+        <label class="sr-only" for="folder-name">Folder name</label>
+        <input id="folder-name" name="folderName" type="text" placeholder="New folder type" autocomplete="off" required>
+        <button type="submit" class="icon-button" aria-label="Create folder">+</button>
+      </form>
+
+      <div class="sidebar-tools">
+        <label for="folder-search">Find folder</label>
+        <input id="folder-search" type="search" placeholder="Search folders">
+      </div>
+
+      <nav id="folder-list" class="folder-list" aria-label="Folders"></nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <p class="eyebrow">Inventory workspace</p>
+          <h2 id="active-folder-title">Products</h2>
+          <p id="active-folder-meta">Arrange products by type and customize their details.</p>
+        </div>
+        <div class="header-actions">
+          <label class="search-box" for="product-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="product-search" type="search" placeholder="Search products">
+          </label>
+          <button id="delete-folder" type="button" class="ghost-button">Delete folder</button>
+        </div>
+      </header>
+
+      <section class="stats-row" aria-label="Folder statistics">
+        <article>
+          <span id="stat-products">0</span>
+          <p>Products</p>
+        </article>
+        <article>
+          <span id="stat-fields">0</span>
+          <p>Custom detail fields</p>
+        </article>
+        <article>
+          <span id="stat-value">£0.00</span>
+          <p>Total listed value</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <form id="product-form" class="editor-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Product details</p>
+              <h3 id="form-title">Add a product</h3>
+            </div>
+            <button id="reset-product-form" type="button" class="text-button">Clear</button>
+          </div>
+
+          <label>
+            Name
+            <input id="product-name" name="name" type="text" placeholder="e.g. Satin bonnet" required>
+          </label>
+
+          <label>
+            Price
+            <input id="product-price" name="price" type="number" min="0" step="0.01" placeholder="0.00" required>
+          </label>
+
+          <label>
+            Description
+            <textarea id="product-description" name="description" rows="4" placeholder="Short description for this product"></textarea>
+          </label>
+
+          <div class="image-field">
+            <label for="product-image">Product picture</label>
+            <input id="product-image" name="image" type="file" accept="image/*">
+            <div id="image-preview" class="image-preview empty" aria-live="polite">
+              <span>No picture selected</span>
+            </div>
+            <button id="remove-product-image" type="button" class="ghost-button">Remove picture</button>
+          </div>
+
+          <div class="detail-builder">
+            <div class="detail-builder-header">
+              <div>
+                <p class="eyebrow">Custom details</p>
+                <h4>Add extra fields</h4>
+              </div>
+              <button id="add-detail" type="button" class="ghost-button">Add detail</button>
+            </div>
+            <div id="detail-fields" class="detail-fields"></div>
+          </div>
+
+          <button type="submit" class="primary-button">Save product</button>
+        </form>
+
+        <section class="product-section">
+          <div id="empty-state" class="empty-state hidden">
+            <h3>No products here yet</h3>
+            <p>Create a product in this folder, then add any extra details you need.</p>
+          </div>
+          <div id="product-grid" class="product-grid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

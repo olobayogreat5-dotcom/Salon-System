@@ -1,109 +1,139 @@
-# 💇 Salon Product Management System (Python Arranger)
+# Python Arranger
 
-A local salon stock management system that runs entirely on your Windows computer — no internet required, no monthly fees. Just double-click and it opens in your browser.
+A local salon product arranger that uses a Python backend.
 
----
+## What it does
 
-## 📋 Overview
+- Create folders for product types, such as hair products or nail products
+- Add products inside the active folder
+- Edit product name, price, description, and picture
+- Add or remove custom detail fields for each product
+- Search folders and products
+- Save everything to a local file, or to a Google Drive synced `products.json` file
 
-Python Arranger is a lightweight, offline-first product management tool built specifically for hair salons. It allows staff to organise, search, and manage salon products through a clean browser interface, with optional Google Drive sync for multi-computer use.
+## Install It
 
----
+1. Install Python from https://www.python.org/downloads/ if it is not already installed.
+2. Open PowerShell.
+3. Go to this folder:
 
-## ✨ Features
+```powershell
+cd "C:\Coding_stuff\Python Arranger"
+```
 
-- Organise products into folders (e.g. Hair, Nails, Skin)
-- Add product name, price, description, and image
-- Add custom fields like Size, Stock, or Colour
-- Instant search across products and folders
-- Password-protected login
-- Automatic backups before every change (last 10 kept)
-- Google Drive sync for use across multiple computers
-- Runs entirely on localhost — no external access possible
+4. Start the app:
 
----
+```powershell
+python server.py
+```
 
-## 🛠️ Built With
+5. Open this address in your browser:
 
-- **Python** — backend server (no extra packages needed)
-- **HTML, CSS, JavaScript** — vanilla frontend
-- **JSON** — data storage (`data/products.json`)
-- **Google Drive** — optional multi-computer sync
+```text
+http://localhost:3001
+```
 
----
+## Quick Start On Windows
 
-## 🚀 How to Run
+Double-click `start-python-arranger.bat`, then open `http://localhost:3001`.
 
-**Requirements:**
-- Windows PC
-- Python installed from [python.org](https://python.org/downloads)  
-  *(tick "Add python.exe to PATH" during install)*
+Default password:
 
-**Steps:**
-1. Copy the Python Arranger folder to:
-   ```
-   C:\Salon Apps\Python Arranger
-   ```
-2. Double-click `launch-python-arranger.vbs`
-3. Your browser will open at:
-   ```
-   http://localhost:3001
-   ```
-4. Default password: `salon123`  
-   To change it, run: `change-password.bat`
+```text
+salon123
+```
 
----
+Change it before using the app for real:
 
-## 🔁 Google Drive Sync (Multi-Computer Setup)
+```text
+change-password.bat
+```
 
-1. Install Google Drive on each computer
-2. Sign in with the same Google account on all computers
-3. Double-click `set-google-drive-data-location.bat`
-4. Enter the shared path, e.g.:
-   ```
-   G:\My Drive\Python Arranger Data\products.json
-   ```
-5. Use the exact same path on every computer
+The password is stored as a salted hash in:
 
-> ⚠️ Do not edit on two computers at the same time.
+```text
+auth.json
+```
 
----
+## Use Google Drive Across Multiple Computers
 
-## 🖥️ Desktop Shortcut (Optional)
+Install Google Drive for desktop on each computer, then choose one shared file for the product data.
 
-1. Right-click Desktop → New → Shortcut
-2. Set target to:
-   ```
-   C:\Salon Apps\Python Arranger\launch-python-arranger.vbs
-   ```
-3. Name it: `Python Arranger`
-4. Optional icon: `salon-icon.ico` (included in folder)
+Example Google Drive data path:
 
-**To launch automatically on boot:**
-- Press `Win+R`, type `shell:startup`, press Enter
-- Create a shortcut there with the same target
+```text
+G:\My Drive\Python Arranger Data\products.json
+```
 
----
+On each computer:
 
-## 📁 Data & Backups
+1. Make sure Google Drive for desktop is installed and signed in.
+2. Double-click:
 
-| Path                  | Description                        |
-|-----------------------|------------------------------------|
-| `data/products.json`  | Main data file                     |
-| `data/backups/`       | Automatic backups (last 10 kept)   |
-| `auth.json`           | Hashed password file (not plain text) |
+```text
+set-google-drive-data-location.bat
+```
 
----
+3. Paste the full Google Drive path for `products.json`.
+4. Start the app with:
 
-## 🔒 Security
+```text
+launch-python-arranger.vbs
+```
 
-- Password is stored as a hash — never in plain text
-- The app only runs on `localhost` — no one outside your computer can access it
+The app reads the data path from:
 
----
+```text
+data-location.txt
+```
 
-## 👨‍💻 Author
+If `data-location.txt` points to a Google Drive path, your product list will sync through Google Drive and can be used on another computer with the same setup.
 
-**Adielgreat Olobayo**  
-BSc Software Engineering for Business — UWE Bristol  
-[LinkedIn](https://www.linkedin.com/in/adielgreat-olobayo-913219359) | [GitHub](https://github.com/olobayogreat5-dotcom)
+Important: avoid editing products on two computers at exactly the same time. Let Google Drive finish syncing before opening the app on another computer.
+
+The app also creates backup copies before each save. Backups are kept beside `products.json` in a `backups` folder.
+
+Security notes:
+
+- The app only listens on `localhost`, so it is meant for the person using that computer.
+- Product data is protected by the local app password.
+- Google Drive syncing is controlled by the Google account signed in on that computer.
+- Do not share the app folder with `auth.json` unless you are comfortable sharing that app password setup.
+
+## Desktop Shortcut
+
+There is also a click-to-run launcher:
+
+```text
+C:\Coding_stuff\Python Arranger\launch-python-arranger.vbs
+```
+
+The Desktop shortcut points to that launcher:
+
+```text
+C:\Users\User\OneDrive\Desktop\Python Arranger.lnk
+```
+
+When you double-click it, it starts the Python backend in the background and opens:
+
+```text
+http://localhost:3001
+```
+
+To recreate the shortcut manually, make a shortcut on the Desktop and set its target to:
+
+```text
+C:\Coding_stuff\Python Arranger\launch-python-arranger.vbs
+```
+
+## Where Your Data Is Stored
+
+Your product data is stored in:
+
+```text
+C:\Coding_stuff\Python Arranger\data\products.json
+```
+
+Unless you change `data-location.txt` to point to Google Drive.
+
+Keep a backup of that file if you want to protect your product list.

@@ -1,0 +1,56 @@
+{
+  "activeFolderId": "folder-hair-products",
+  "editingProductId": null,
+  "folders": [
+    {
+      "id": "folder-hair-products",
+      "name": "Hair Products",
+      "products": [
+        {
+          "id": "product-edge-control",
+          "name": "Edge Control Gel",
+          "price": 6.5,
+          "description": "Strong hold gel for smooth hairline styling.",
+          "image": "",
+          "details": [
+            {
+              "id": "detail-size",
+              "label": "Size",
+              "value": "100 ml"
+            },
+            {
+              "id": "detail-stock",
+              "label": "Stock",
+              "value": "18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folder-nail-products",
+      "name": "Nail Products",
+      "products": [
+        {
+          "id": "product-gel-polish",
+          "name": "Gel Polish",
+          "price": 8,
+          "description": "Glossy polish with a salon-ready finish.",
+          "image": "",
+          "details": [
+            {
+              "id": "detail-colour",
+              "label": "Colour",
+              "value": "Ruby red"
+            },
+            {
+              "id": "detail-finish",
+              "label": "Finish",
+              "value": "Gloss"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
